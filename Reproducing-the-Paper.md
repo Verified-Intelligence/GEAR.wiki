@@ -15,7 +15,7 @@ An instance that is proved infeasible counts as solved. Solved counts for GEAR a
 
 The paper's 421 of 505 is the run in `logs/` (`logs/gear_results.tsv`: 420 certified and 1 certified infeasible). It used `logs/configs/int3p_crownmerge.yaml`, a time limit of 180 s and one NVIDIA RTX 5090, one instance at a time. The released code is the cleaned version of the solver with the f3 configuration (`exp_configs/NLP_solver/f3.yaml`, the API preset `gear-f0`); a re-run does not use the YAML file of the logs.
 
-Two runs of the released code on one RTX 5090 solved 419 and 422 of the 505 instances under the same scoring rule. `kriging_peaks-full200` and `wastewater05m1`, both certified in the paper's run, are not certified by the released code in either run. This traces to a change in CUDA graph capture, which is being fixed.
+Two runs of the released code on one RTX 5090 solved 419 and 422 of the 505 instances under the same scoring rule. `kriging_peaks-full200` and `wastewater05m1`, both certified in the paper's run, are not certified by the released code in either run. On `kriging_peaks-full200` the search processes fewer boxes per step than in the paper's run, for two reasons: a change in CUDA graph capture that no longer releases cached GPU memory before capture (being fixed), and the floating-point enclosure that the released configuration enables, which needs more memory per box. The cause on `wastewater05m1` is not yet identified.
 
 ## Check the released results
 
